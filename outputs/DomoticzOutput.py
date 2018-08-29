@@ -20,7 +20,7 @@ class DomoticzOutput(PluginLoader.Plugin):
         port = self.config.get('domoticz', 'port')
         path = self.config.get('domoticz', 'path')
         user = base64.b64encode(self.config.get('domoticz', 'user'))
-        pass = base64.b64encode(self.config.get('domoticz', 'pass'))
+        password = base64.b64encode(self.config.get('domoticz', 'pass'))
 
         url = ("http://" + host + ":" + port + path)
         self.logger.debug('url: '+url)
@@ -43,7 +43,7 @@ class DomoticzOutput(PluginLoader.Plugin):
                     'idx' : idx,
                     'nvalue': '0',
                     'username': user,
-                    'password': pass
+                    'password': password
                     }
 
                 get_data_encoded = urllib.urlencode(get_data)
