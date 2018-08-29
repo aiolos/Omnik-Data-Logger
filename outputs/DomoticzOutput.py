@@ -2,7 +2,7 @@ import PluginLoader
 import datetime
 import urllib
 import urllib2
-
+import base64
 
 class DomoticzOutput(PluginLoader.Plugin):
     """Sends the data from the Omnik inverter to Domoticz."""
@@ -19,6 +19,8 @@ class DomoticzOutput(PluginLoader.Plugin):
         host = self.config.get('domoticz', 'host')
         port = self.config.get('domoticz', 'port')
         path = self.config.get('domoticz', 'path')
+        user = base64.b64encode(self.config.get('domoticz', 'user'))
+        pass = base64.b64encode(self.config.get('domoticz', 'pass'))
 
         url = ("http://" + host + ":" + port + path)
         self.logger.debug('url: '+url)
@@ -39,7 +41,9 @@ class DomoticzOutput(PluginLoader.Plugin):
                     'type': 'command',
                     'param': 'udevice',
                     'idx' : idx,
-                    'nvalue': '0'
+                    'nvalue': '0',
+                    'username': user,
+                    'password': pass
                     }
 
                 get_data_encoded = urllib.urlencode(get_data)
